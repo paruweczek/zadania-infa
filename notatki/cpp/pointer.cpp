@@ -12,7 +12,7 @@ int main() {
     //    gwiazdka znaczy ze utworzona zmienna to pointer
     
     // nasza zmienna food dalej zostaje i nic sie z nia nie dzieje
-    cout << food << endl;
+    cout << food << " " << endl;
     // dajac & mozna wyświetlic/ uzyc adresu zamiast wartosci zmiennej
     cout << &food << endl;
 
@@ -39,15 +39,15 @@ int main() {
     // (bedzie to w osobnym pliku "dynamicArray.cpp"bo to za długie jest na ten program)
 
 //      \/ gwiazdka do utworzenia pointera
-    int* ptr = new int;
+    int *ptr2 = new int;
 //             /\ stwozenie pointera który wskazuje na sam adres bez zadnej zmiennej
 
 //    \/ przypisanie 35 do pod adresem wskazywanego przez naszego pointera 
-    *ptr = 35;
+    *ptr2 = 35;
 //      \/  wyswietlenie tej wartosci
-    cout << *ptr;
+    cout << *ptr2;
 // a jak skonczymy kozystac z pointera mozna go poprostu usunac (gone, reduced to atoms)
-    delete ptr;
+    delete ptr2;
 
     return 0;
 }
