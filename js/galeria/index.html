@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>galeria zdjęć</title>
     <script>
         window.onload = function () {
             console.log("loaded");
@@ -27,9 +27,14 @@
         };
     </script>
     <style>
-        body{
+        body {
+            background-image: radial-gradient(ellipse,#9deaf1, #a3f3fa,#dbfffe );
+        }
+        table {
             margin-left: 100px;
-            margin-top: 100px;
+            margin-top: 0px;
+            border: 2px;
+            
         }
         td {
             text-align: center;
@@ -42,23 +47,40 @@
           border-radius: 10px;
           position: relative;
           z-index: 1;
+          box-shadow: 5px 5px 5px;
         }
 
         #tabelka {
             display: flex;
             align-items: flex-start;
+            
         }
         #zdjecie {
+            margin-top: 0px;
             margin-left: 120px;
+            
         }
         #zdjecie img {
+            margin-top: 15px;
             height: 500px;
             width: 500px;
+            box-shadow: 5px 5px 5px;
+        }
+        h1 {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            text-align: center;
+            margin-top: 100px;
+            font-size: 3em;
+            text-shadow: 2px 2px 3px #000000;
+        }
+        p {
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <h2>prosta galeria zdjęć</h2>
+    <h1>PROSTA GALERIA ZDJĘĆ</h1>
+    <hr>
     <div id="tabelka">
         <table>
             <tr>
@@ -96,5 +118,10 @@
             <img src="img/zdj.png" alt="" id="aside">
         </div>
     </div>
+    <footer>
+        <hr>
+        <p>© 2026 Prosta galeria zdjęć — wszystkie prawa zastrzeżone.</p>
+        <p>Autor: Bartosz Szyjka</p>
+    </footer>
 </body>
 </html>
