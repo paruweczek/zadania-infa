@@ -4,8 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    <script>
+        window.onload = function () {
+            console.log("loaded");
+            for (let i = 1; i <= 20; i++) {
+                const img = document.getElementById(`img${i}`);
+
+                img.addEventListener("mouseover", () => {
+                    img.src = `img/img${i}.jpg`;
+                });
+            
+                img.addEventListener("mouseout", () => {
+                    img.src = `img/img${i}b.jpg`;
+                }); 
+            }
+        };
+    </script>
+    <style>
+        body{
+            margin-left: 100px;
+            margin-top: 100px;
+        }
+        td {
+            text-align: center;
+            vertical-align: middle;
+        }
+        img {
+          width: 125px;
+          height: 125px;
+          transition: transform 0.1s;
+          border-radius: 10px;
+        }
+
+        img:hover {
+            transform: scale(2.5);
+        }
+    </style>
 </head>
 <body>
     <h2>prosta galeria zdjęć</h2>
@@ -15,16 +49,30 @@
                 <td><img src="img/img1b.jpg" alt="kot1" id="img1"></td>
                 <td><img src="img/img2b.jpg" alt="kot2" id="img2"></td>
                 <td><img src="img/img3b.jpg" alt="kot3" id="img3"></td>
+                <td><img src="img/img4b.jpg" alt="kot3" id="img4"></td>
+                <td><img src="img/img5b.jpg" alt="kot3" id="img5"></td>
+                
             </tr>
             <tr>
-                <td><img src="img/img4b.jpg" alt="kot4" id="img4"></td>
-                <td><img src="img/img5b.jpg" alt="kot5" id="img5"></td>
-                <td><img src="img/img6b.jpg" alt="kot6" id="img6"></td>
+                <td><img src="img/img6b.jpg" alt="kot4" id="img6"></td>
+                <td><img src="img/img7b.jpg" alt="kot5" id="img7"></td>
+                <td><img src="img/img8b.jpg" alt="kot6" id="img8"></td>
+                <td><img src="img/img9b.jpg" alt="kot6" id="img9"></td>
+                <td><img src="img/img10b.jpg" alt="kot6" id="img10"></td>
             </tr>
             <tr>
-                <td><img src="img/img7b.jpg" alt="kot7" id="img7"></td>
-                <td><img src="img/img8b.jpg" alt="kot8" id="img8"></td>
-                <td><img src="img/img9b.jpg" alt="kot9" id="img9"></td>
+                <td><img src="img/img11b.jpg" alt="kot7" id="img11"></td>
+                <td><img src="img/img12b.jpg" alt="kot7" id="img12"></td>
+                <td><img src="img/img13b.jpg" alt="kot8" id="img13"></td>
+                <td><img src="img/img14b.jpg" alt="kot8" id="img14"></td>
+                <td><img src="img/img15b.jpg" alt="kot9" id="img15"></td>
+            </tr>
+            <tr>
+                <td><img src="img/img16b.jpg" alt="kot7" id="img16"></td>
+                <td><img src="img/img17b.jpg" alt="kot8" id="img17"></td>
+                <td><img src="img/img18b.jpg" alt="kot8" id="img18"></td>
+                <td><img src="img/img19b.jpg" alt="kot8" id="img19"></td>
+                <td><img src="img/img20b.jpg" alt="kot9" id="img20"></td>
             </tr>
         </table>
     </div>
