@@ -9,13 +9,19 @@
             console.log("loaded");
             for (let i = 1; i <= 20; i++) {
                 const img = document.getElementById(`img${i}`);
-
+                const aside = document.getElementById("aside")
                 img.addEventListener("mouseover", () => {
                     img.src = `img/img${i}.jpg`;
+                    img.style.transform = "scale(2.5)";
+                    img.style.zIndex = "10";
+                    aside.src = `img/img${i}.jpg`;
                 });
             
                 img.addEventListener("mouseout", () => {
                     img.src = `img/img${i}b.jpg`;
+                    img.style.transform = "scale(1.0)";
+                    img.style.zIndex = "1";
+                    aside.src = `img/zdj.png`;
                 }); 
             }
         };
@@ -34,16 +40,26 @@
           height: 125px;
           transition: transform 0.1s;
           border-radius: 10px;
+          position: relative;
+          z-index: 1;
         }
 
-        img:hover {
-            transform: scale(2.5);
+        #tabelka {
+            display: flex;
+            align-items: flex-start;
+        }
+        #zdjecie {
+            margin-left: 120px;
+        }
+        #zdjecie img {
+            height: 500px;
+            width: 500px;
         }
     </style>
 </head>
 <body>
     <h2>prosta galeria zdjęć</h2>
-    <div>
+    <div id="tabelka">
         <table>
             <tr>
                 <td><img src="img/img1b.jpg" alt="kot1" id="img1"></td>
@@ -75,6 +91,10 @@
                 <td><img src="img/img20b.jpg" alt="kot9" id="img20"></td>
             </tr>
         </table>
+
+        <div id="zdjecie">
+            <img src="img/zdj.png" alt="" id="aside">
+        </div>
     </div>
 </body>
 </html>
