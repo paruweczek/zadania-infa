@@ -1,0 +1,108 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #39305e 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #302653 0%, transparent 35%),
+        linear-gradient(135deg, #171525, #242039);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    background: linear-gradient(90deg, #8b5cf6, #ec9cff, #8b5cf6);
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a78bfa, #ec9cff, transparent);
+    margin-bottom: 40px;
+}
+
+#witam {
+    margin: 50px auto;
+}
+
+#quiz {
+    display: none;
+    background: linear-gradient(145deg, #302a49, #211d35);
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #554477;
+    box-shadow: 0 10px 35px #00000055;
+}
+
+#div_check {
+    display: none;
+    background: linear-gradient(145deg, #392e59, #241e3c);
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+#quiz label {
+    display: inline-block;
+    background: linear-gradient(135deg, #494064, #39314f);
+    padding: 12px 18px;
+    margin: 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#quiz label:hover {
+    background: linear-gradient(135deg, #8058c9, #59418f);
+    transform: scale(1.04);
+}
+
+#quiz input[type="radio"] {
+    cursor: pointer;
+    accent-color: #a78bfa;
+}
+
+button {
+    background: linear-gradient(135deg, #9b6aff, #7045d4);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #bd91ff, #895bea);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #8b5cf655;
+}
+
+button:disabled {
+    background: #514963;
+    color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#tresc {
+    margin-bottom: 25px;
+    font-size: 21px;
+}

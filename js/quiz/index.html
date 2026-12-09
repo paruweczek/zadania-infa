@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <h1>super duper quiz</h1>
+    <hr>
+    <div id="witam"> 
+        <p>witam w super duper quizie</p>
+        <button type="button" onclick="start()">Rozpocznij quiz</button>
+    </div>
+    <div id="quiz">
+        <h3 id="tresc">tresc pytania</h3>
+        <form>
+            <input type="radio" name="odp" id="odp-a" value="0">
+            <label for="odp-a" id="label_a">odpowiedz a</label><br>
+            <input type="radio" name="odp" id="odp-b" value="1">
+            <label for="odp-b"  id="label_b">odpowiedz b</label><br>
+            <input type="radio" name="odp" id="odp-c" value="2">
+            <label for="odp-c"  id="label_c">odpowiedz c</label><br>
+            <input type="radio" name="odp" id="odp-d" value="3">
+            <label for="odp-d"  id="label_d">odpowiedz d</label><br>
+            <button type="button" id="back" onclick="pyt_back()">Poprzednie pytanie</button>
+            <button type="button" id="next" onclick="pyt_next()" >Nastepne pytanie</button>
+            <button type="button" id="check" onclick="pyt_check()">Sprawdz wynik</button>
+        </form>
+    </div> 
+    <div id="div_check">
+        <p id="jak_mam_to_nazwac_jezu_chyste"></p>
+    </div>
+</body>
+</html>
