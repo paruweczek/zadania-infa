@@ -69,7 +69,6 @@ window.onload = function(){
     
 }
 
-
 function zapisz_odpowiedz() {
     if (document.getElementById("odp-a").checked) wybrane_odpowiedzi[nr_pytania] = 1;
     else if (document.getElementById("odp-b").checked) wybrane_odpowiedzi[nr_pytania] = 2;
@@ -85,19 +84,21 @@ function wyswietl_pytanie() {
     label_c.innerHTML = odpowiedzi[nr_pytania][2];
     label_d.innerHTML = odpowiedzi[nr_pytania][3];
 
-    if (wybrane_odpowiedzi[nr_pytania] == 0) document.getElementById("odp-a").checked = true;
-     else document.getElementById("odp-a").checked = false;
-    if (wybrane_odpowiedzi[nr_pytania] == 1) document.getElementById("odp-b").checked = true;
-     else document.getElementById("odp-b").checked = false;
-    if (wybrane_odpowiedzi[nr_pytania] == 2) document.getElementById("odp-c").checked = true; 
-     else document.getElementById("odp-c").checked = false;
-    if (wybrane_odpowiedzi[nr_pytania] == 3) document.getElementById("odp-d").checked = true;
-     else document.getElementById("odp-d").checked = false;
-    
-    if(nr_pytania == 0) bback.disabled = true; else bback.disabled= false;
-    if(nr_pytania == 19) bnext.disabled = true;else bnext.disabled= false;
-    if(nr_pytania == 19) bcheck.disabled = false;else bcheck.disabled= true;
+    document.getElementById("odp-a").checked = wybrane_odpowiedzi[nr_pytania] == 1;
+    document.getElementById("odp-b").checked = wybrane_odpowiedzi[nr_pytania] == 2;
+    document.getElementById("odp-c").checked = wybrane_odpowiedzi[nr_pytania] == 3;
+    document.getElementById("odp-d").checked = wybrane_odpowiedzi[nr_pytania] == 4;
+
+    if(nr_pytania == 0) bback.disabled = true;
+    else bback.disabled = false;
+
+    if(nr_pytania == 19) bnext.disabled = true;
+    else bnext.disabled = false;
+
+    if(nr_pytania == 19) bcheck.disabled = false;
+    else bcheck.disabled = true;
 }
+
 
 function start() {
     witam.style.display = "none";
@@ -109,7 +110,7 @@ function start() {
 function pyt_next() {
     zapisz_odpowiedz();
     if (nr_pytania < 19) {
-        nr_pytania++;+
+        nr_pytania++;
         wyswietl_pytanie();
     }
 }
