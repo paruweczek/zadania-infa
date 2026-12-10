@@ -14,14 +14,18 @@ body {
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+
 }
 
 h1 {
     font-size: 38px;
-    background: linear-gradient(90deg, #8b5cf6, #ec9cff, #8b5cf6);
+    background: linear-gradient(90deg, #8b5cf6, rgb(236, 156, 255), #8b5cf6);
     background-clip: text;
     color: transparent;
     margin-bottom: 20px;
+    filter: drop-shadow(0 0 8px #a78bfa);
 }
 
 hr {
@@ -29,6 +33,9 @@ hr {
     height: 2px;
     background: linear-gradient(90deg, transparent, #a78bfa, #ec9cff, transparent);
     margin-bottom: 40px;
+    width: 100%;
+    margin: 0 auto 40px;
+    flex-shrink: 0;
 }
 
 #witam {
@@ -105,4 +112,13 @@ button:disabled {
 #tresc {
     margin-bottom: 25px;
     font-size: 21px;
+}
+footer {
+    margin-top: auto;
+    padding: 20px;
+    background: linear-gradient(90deg, transparent, #302a49, transparent);
+    border-top: 1px solid #554477;
+    color: #a99bbf;
+    font-size: 13px;
+    text-align: center;
 }
