@@ -2,6 +2,7 @@ var witam, quiz, label_a, label_b, label_c, label_d;
 var nr_pytania, tresc, bback, bnext, bcheck;
 var div_check, wynik = 0;
 var wybrane_odpowiedzi = [];
+var nr_pytania = 0;
 var pytania = [
         "Jaka jest stolica Australii?",
         "Ile wynosi pierwiastek kwadratowy z 144?",
@@ -47,47 +48,47 @@ var odpowiedzi = [
         ["Europa", "Antarktyda", "Australia", "Ameryka Południowa"]
     ];
 var poprawne = [
-        2, 1, 3, 1, 1,
-        2, 1, 3, 1, 2,
-        2, 1, 1, 1, 3,
-        1, 2, 1, 1, 2
-    ];
+    3, 2, 4, 2, 2,
+    3, 2, 4, 2, 3,
+    3, 2, 2, 2, 4,
+    2, 3, 2, 2, 3
+];
 
-window.onload = function(){
-    witam = document.getElementById("witam");
-    quiz = document.getElementById("quiz");
-    tresc = document.getElementById("tresc");
-    label_a = document.getElementById("label_a");
-    label_b = document.getElementById("label_b");
-    label_c = document.getElementById("label_c");
-    label_d = document.getElementById("label_d");
-    bback = document.getElementById("back");
-    bnext = document.getElementById("next");
-    bcheck = document.getElementById("check");
-    div_check = document.getElementById("div_check");
-    nr_pytania = 0;
-    
+function zapisz_odpowiedz(){
+    if (document.getElementById("odp-a").checked == true){
+        wybrane_odpowiedzi[nr_pytania] = 1;
+    }else if (document.getElementById("odp-b").checked == true){
+        wybrane_odpowiedzi[nr_pytania] = 2;
+    }else if (document.getElementById("odp-c").checked == true){
+        wybrane_odpowiedzi[nr_pytania] = 3;
+    }else if (document.getElementById("odp-d").checked == true){
+        wybrane_odpowiedzi[nr_pytania] = 4;
+    } else {
+        wybrane_odpowiedzi[nr_pytania]=0;
+    }
 }
 
-function zapisz_odpowiedz() {
-    if (document.getElementById("odp-a").checked) wybrane_odpowiedzi[nr_pytania] = 1;
-    else if (document.getElementById("odp-b").checked) wybrane_odpowiedzi[nr_pytania] = 2;
-    else if (document.getElementById("odp-c").checked) wybrane_odpowiedzi[nr_pytania] = 3;
-    else if (document.getElementById("odp-d").checked) wybrane_odpowiedzi[nr_pytania] = 4;
-    else wybrane_odpowiedzi[nr_pytania] = 0;
-}
+function wyswietl_pytanie(){
+    document.getElementById("tresc").innerHTML = pytania[nr_pytania];
+    document.getElementById("label_a").innerHTML = odpowiedzi[nr_pytania][0];
+    document.getElementById("label_b").innerHTML = odpowiedzi[nr_pytania][1];
+    document.getElementById("label_c").innerHTML = odpowiedzi[nr_pytania][2];
+    document.getElementById("label_d").innerHTML = odpowiedzi[nr_pytania][3];
 
-function wyswietl_pytanie() {
-    tresc.innerHTML = pytania[nr_pytania];
-    label_a.innerHTML = odpowiedzi[nr_pytania][0];
-    label_b.innerHTML = odpowiedzi[nr_pytania][1];
-    label_c.innerHTML = odpowiedzi[nr_pytania][2];
-    label_d.innerHTML = odpowiedzi[nr_pytania][3];
+    document.getElementById("odp-a").checked = false;
+    document.getElementById("odp-b").checked = false;
+    document.getElementById("odp-c").checked = false;
+    document.getElementById("odp-d").checked = false;
 
-    document.getElementById("odp-a").checked = wybrane_odpowiedzi[nr_pytania] == 1;
-    document.getElementById("odp-b").checked = wybrane_odpowiedzi[nr_pytania] == 2;
-    document.getElementById("odp-c").checked = wybrane_odpowiedzi[nr_pytania] == 3;
-    document.getElementById("odp-d").checked = wybrane_odpowiedzi[nr_pytania] == 4;
+    if(wybrane_odpowiedzi[nr_pytania] == 1){
+        document.getElementById("odp-a").checked = true;
+    }else if(wybrane_odpowiedzi[nr_pytania] == 2){
+        document.getElementById("odp-b").checked = true;
+    }else if(wybrane_odpowiedzi[nr_pytania] == 3){
+        document.getElementById("odp-c").checked = true;
+    }else if(wybrane_odpowiedzi[nr_pytania] == 4){
+        document.getElementById("odp-d").checked = true;
+    }
 
     if(nr_pytania == 0) bback.disabled = true;
     else bback.disabled = false;
@@ -100,13 +101,13 @@ function wyswietl_pytanie() {
 }
 
 
-function start() {
-    witam.style.display = "none";
-    quiz.style.display = "block"
+function start(){
+    document.getElementById("witam").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
     nr_pytania = 0;
+    wybrane_odpowiedzi = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
     wyswietl_pytanie();
 }
-
 function pyt_next() {
     zapisz_odpowiedz();
     if (nr_pytania < 19) {
@@ -114,7 +115,6 @@ function pyt_next() {
         wyswietl_pytanie();
     }
 }
-
 function pyt_back() {
     zapisz_odpowiedz();
     if (nr_pytania > 0) {
@@ -130,9 +130,7 @@ function pyt_check() {
             wynik++;
         }
     });
-    console.log("Wynik: " + wynik);
-    var rezultat = document.getElementById("jak_mam_to_nazwac_jezu_chyste");
-    rezultat.innerHTML = "Gratulacje, twój wynik to: " + wynik + "/20";
-    bcheck.disabled = true;
-    div_check.style.display = "block";
+    document.getElementById("jak_mam_to_nazwac_jezu_chyste").innerHTML = "Gratulacje, twój wynik to: " + wynik + "/20";
+    document.getElementById("check").disabled = true;
+    document.getElementById("div_check").style.display = "block";
 }
