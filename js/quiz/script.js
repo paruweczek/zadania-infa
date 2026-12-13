@@ -61,25 +61,25 @@ var poprawne = [
 
 var zdjecia = [
     null,
-    "img/2.jpg",
-    "img/3.jpg",
-    "img/4.jpg",
-    "img/5.jpg",
-    "img/6.jpg",
-    "img/7.jpg",
-    "img/8.jpg",
-    "img/9.jpg",
-    "img/10.jpg",
-    "img/11.jpg",
-    "img/12.jpg",
-    "img/13.jpg",
-    "img/14.jpg",
-    "img/15.jpg",
-    "img/16.jpg",
-    "img/17.jpg",
-    "img/18.jpg",
-    "img/19.jpg",
-    "img/20.jpg"
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
 ];
 
 function zapisz_odpowiedz(){
@@ -125,14 +125,16 @@ function wyswietl_pytanie(){
         document.getElementById("zdjecie").style.display = "none";
     }
 
-    if(nr_pytania == 0) bback.disabled = true;
-    else bback.disabled = false;
+    if(nr_pytania == 0) document.getElementById("back").disabled = true;
+    else document.getElementById("back").disabled = false;
 
-    if(nr_pytania == 19) bnext.disabled = true;
-    else bnext.disabled = false;
+    if(nr_pytania == 19) document.getElementById("next").disabled = true;
+    else document.getElementById("next").disabled = false;
 
-    if(nr_pytania == 19) bcheck.disabled = false;
-    else bcheck.disabled = true;
+    if(nr_pytania == 19) document.getElementById("check").disabled = false;
+    else document.getElementById("check").disabled = true;
+
+
 }
 
 
@@ -168,4 +170,8 @@ function pyt_check() {
     document.getElementById("jak_mam_to_nazwac_jezu_chyste").innerHTML = "Gratulacje, twój wynik to: " + wynik + "/20";
     document.getElementById("check").disabled = true;
     document.getElementById("div_check").style.display = "block";
+    document.getElementById("restart").style.display = "inline";
+}
+function restart_quizu(){
+    window.location.reload();
 }
