@@ -1,6 +1,5 @@
-var witam, quiz, label_a, label_b, label_c, label_d;
-var nr_pytania, tresc, bback, bnext, bcheck;
-var div_check, wynik = 0;
+var witam, quiz, label_a, label_b, label_c, label_d ,nr_pytania, tresc, bback, bnext, bcheck, div_check;
+var wynik = 0;
 var wybrane_odpowiedzi = [];
 var nr_pytania = 0;
 var pytania = [
@@ -49,26 +48,11 @@ var odpowiedzi = [
 ];
 
 var odpowiedzi_zdjecia = [
-    false, 
-    false, 
-    true,  
-    false, 
-    false, 
-    false, 
-    true,  
-    false, 
-    false, 
-    false, 
-    false, 
-    true,  
-    false, 
-    false, 
-    false, 
-    true,  
-    false, 
-    false, 
-    true,  
-    false  
+    false,false,true,false,
+    false,false,true, false,
+    false,false,false,true,
+    false,false,false,true,
+    false,false,true,false  
 ];
 var poprawne = [
     1, 2, 1, 3, 1,
@@ -76,28 +60,11 @@ var poprawne = [
     3, 1, 1, 2, 1,
     1, 2, 1, 3, 3
 ];
-
 var zdjecia = [
-    null,
-    null,
-    "img/cpu.jpg",
-    null,
-    null,
-    null,
-    "img/router.jpg",
-    null,
-    null,
-    null,
-    null,
-    "img/usb.jpg",
-    null,
-    null,
-    null,
-    "img/plyta.jpg",
-    null,
-    null,
-    "img/switch.jpg",
-    null
+    null,null,"img/cpu.jpg",null,null,
+    null,"img/router.jpg",null,null,null,
+    null,"img/usb.jpg",null,null,null,
+    "img/plyta.jpg",null,null,"img/switch.jpg",null
 ];
 function zapisz_odpowiedz(){
     if (document.getElementById("odp-a").checked == true){
@@ -150,10 +117,7 @@ function wyswietl_pytanie(){
 
     if(nr_pytania == 19) document.getElementById("check").disabled = false;
     else document.getElementById("check").disabled = true;
-
-
 }
-
 
 function start(){
     document.getElementById("witam").style.display = "none";
@@ -184,7 +148,6 @@ function pyt_check() {
             wynik++;
         }
     });
-    
     document.getElementById("jak_mam_to_nazwac_jezu_chyste").innerHTML = "Gratulacje, twój wynik to: " + wynik + "/20";
     zapisz_wynik(wynik);
     document.getElementById("check").disabled = true;
@@ -201,12 +164,10 @@ window.addEventListener("load", function() {
         document.getElementById("cookie-popup").style.display = "block";
     }
 });
-
 function akceptujCookies() {
     localStorage.setItem("cookies", "akceptowane");
     document.getElementById("cookie-popup").style.display = "none";
 }
-
 function odrzucCookies() {
     localStorage.setItem("cookies", "odrzucone");
     document.getElementById("cookie-popup").style.display = "none";
@@ -232,8 +193,6 @@ function zapisz_wynik(wynik) {
     localStorage.setItem("historia", JSON.stringify(historia));
     wyswietl_wyniki();
 }
-
-
 function wyswietl_wyniki() {
     var rekord = Number(localStorage.getItem("highscore")) || 0;
 
