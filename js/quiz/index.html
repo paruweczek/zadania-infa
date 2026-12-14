@@ -33,10 +33,35 @@
         </form>
     </div> 
     <div id="div_check">
+        <h2>Twój wynik:</h2>
+
         <p id="jak_mam_to_nazwac_jezu_chyste"></p>
-    </div>
+
+        <div id="highscore">
+            🏆 Rekord: <span id="rekord">0/20</span>
+        </div>
+
+        <div id="historia">
+            <h3>Ostatnie wyniki</h3>
+            <ul id="lista_wynikow"></ul>
+        </div>
+</div>
     <footer>
     <p>&copy; 2026 Super Duper Quiz | Wszystkie prawa zastrzeżone</p>
 </footer>
+<div id="cookie-popup">
+    <div class="cookie-content">
+        <h2>🍪 Czy lubisz ciasteczka?</h2>
+        <p>
+            Ta strona korzysta z pamięci lokalnej przeglądarki,
+            aby zapamiętać Twoje ustawienia. Czy wyrażasz zgodę?
+        </p>
+
+        <div class="cookie-buttons">
+            <button onclick="akceptujCookies()">Akceptuję</button>
+            <button onclick="odrzucCookies()">Odrzucam</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

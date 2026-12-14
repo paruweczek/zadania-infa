@@ -139,3 +139,61 @@ footer {
 #restart {
     display: none;
 }
+
+#cookie-popup {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 450px;
+
+    padding: 20px;
+    border-radius: 15px;
+
+    background: linear-gradient(135deg, #241044, #462078);
+    color: white;
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+
+    z-index: 9999;
+    display: none;
+}
+
+.cookie-content h2 {
+    margin-top: 0;
+    color: #d7aaff;
+}
+
+.cookie-content p {
+    line-height: 1.5;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.cookie-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #8e44ad, #6c3483);
+    color: white;
+    font-weight: bold;
+}
+
+.cookie-buttons button:hover {
+    filter: brightness(1.2);
+}
+
+
+#highscore, #historia {
+    margin: 15px auto;
+    max-width: 400px;
+}

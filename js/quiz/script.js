@@ -184,11 +184,72 @@ function pyt_check() {
             wynik++;
         }
     });
+    
     document.getElementById("jak_mam_to_nazwac_jezu_chyste").innerHTML = "Gratulacje, twój wynik to: " + wynik + "/20";
+    zapisz_wynik(wynik);
     document.getElementById("check").disabled = true;
     document.getElementById("div_check").style.display = "block";
     document.getElementById("restart").style.display = "inline";
 }
 function restart_quizu(){
     window.location.reload();
+}
+
+
+window.addEventListener("load", function() {
+    if (localStorage.getItem("cookies") === null) {
+        document.getElementById("cookie-popup").style.display = "block";
+    }
+});
+
+function akceptujCookies() {
+    localStorage.setItem("cookies", "akceptowane");
+    document.getElementById("cookie-popup").style.display = "none";
+}
+
+function odrzucCookies() {
+    localStorage.setItem("cookies", "odrzucone");
+    document.getElementById("cookie-popup").style.display = "none";
+}
+
+
+
+function zapisz_wynik(wynik) {
+    var rekord = Number(localStorage.getItem("highscore")) || 0;
+
+    if (wynik > rekord) {
+        localStorage.setItem("highscore", wynik);
+    }
+
+    var historia = JSON.parse(localStorage.getItem("historia")) || [];
+
+    historia.unshift({
+        wynik: wynik,
+        data: new Date().toLocaleString("pl-PL")
+    });
+
+    historia = historia.slice(0, 10);
+    localStorage.setItem("historia", JSON.stringify(historia));
+    wyswietl_wyniki();
+}
+
+
+function wyswietl_wyniki() {
+    var rekord = Number(localStorage.getItem("highscore")) || 0;
+
+    document.getElementById("rekord").textContent = rekord + "/20";
+
+    var historia = JSON.parse(localStorage.getItem("historia")) || [];
+    var lista = document.getElementById("lista_wynikow");
+
+    lista.innerHTML = "";
+
+    for (var i = 0; i < historia.length; i++) {
+        var element = document.createElement("li");
+
+        element.textContent =
+            historia[i].wynik + "/20 - " + historia[i].data;
+
+        lista.appendChild(element);
+    }
 }
